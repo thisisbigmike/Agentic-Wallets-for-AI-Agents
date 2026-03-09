@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Wallet Observer</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body>
+  <div class="backdrop"></div>
+  <main class="page">
+    <header class="hero card reveal">
+      <p class="eyebrow">Solana Devnet Observer</p>
+      <h1>Agent Wallet Action Console</h1>
+      <p class="subcopy">
+        Live view of balances, signatures, and simulation events for your local agent wallets.
+      </p>
+      <div class="status-row">
+        <div class="pill" id="run-state-pill">Idle</div>
+        <div class="pill" id="rpc-pill">RPC: loading</div>
+        <div class="pill" id="refresh-pill">Last refresh: --</div>
+      </div>
+    </header>
+
+    <section class="layout">
+      <aside class="card control reveal" style="--delay: 80ms">
+        <h2>Run Simulation</h2>
+        <form id="run-form">
+          <label>
+            Agents
+            <input type="number" name="agents" min="1" value="1" required />
+          </label>
+          <label>
+            Rounds
+            <input type="number" name="rounds" min="1" value="3" required />
+          </label>
+          <label>
+            Engine
+            <select name="engine">
+              <option value="openclaw">openclaw</option>
+              <option value="threshold">threshold</option>
+            </select>
+          </label>
+          <label>
+            Agent Prompt
+            <textarea name="agentPrompt" rows="3"
+              placeholder="Example: Favor conservative trades; avoid frequent selling."></textarea>
+          </label>
+          <label>
+            Transfer SOL
+            <input type="number" step="0.0001" name="transferSol" value="0.001" required />
+          </label>
+          <label>
+            Retain SOL
+            <input type="number" step="0.0001" name="retainSol" value="0.01" required />
+          </label>
+          <label>
+            Min Floor SOL
+            <input type="number" step="0.0001" name="minBalanceFloorSol" value="0.01" required />
+          </label>
+          <label>
+            Max Daily Spend SOL
+            <input type="number" step="0.0001" name="maxDailySpendSol" value="0.05" required />
+          </label>
+          <label>
+            Allowed Targets
+            <input type="text" name="allowTargets" value="*" />
+          </label>
+          <label class="check">
+            <input type="checkbox" name="skipAirdrop" checked />
+            <span>Skip Airdrop</span>
+          </label>
+          <div class="button-group">
+            <button id="run-button" type="submit">Run Demo</button>
+            <button id="stop-button" type="button" disabled class="danger">Stop Demo</button>
+          </div>
+        </form>
+        <p class="hint">Use funded wallets with Skip Airdrop enabled to avoid faucet limits.</p>
+      </aside>
+
+      <section class="content reveal" style="--delay: 140ms">
+        <div class="card">
+          <div class="section-head">
+            <h2>Agent Wallets</h2>
+            <button id="refresh-button" class="ghost">Refresh Now</button>
+          </div>
+          <div id="agents-grid" class="agents-grid"></div>
+        </div>
+
+        <div class="card feed-card">
+          <div class="section-head">
+            <h2>Activity Feed</h2>
+            <span class="small" id="event-status">Live stream connecting...</span>
+          </div>
+          <div id="activity-feed" class="activity-feed"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+
+</html>

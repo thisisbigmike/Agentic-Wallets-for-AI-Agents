@@ -1,0 +1,39 @@
+{
+  "name": "agentic-wallets-solana-devnet",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Submission scaffold for Superteam DeFi Developer Challenge: Agentic Wallets for AI Agents",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "demo": "tsx src/cli.ts demo",
+    "defi:harness": "tsx src/cli.ts defi:harness",
+    "ui": "tsx src/server.ts",
+    "wallet:create": "tsx src/cli.ts wallet:create",
+    "wallet:balance": "tsx src/cli.ts wallet:balance",
+    "wallet:airdrop": "tsx src/cli.ts wallet:airdrop",
+    "wallet:drain": "tsx src/cli.ts wallet:drain",
+    "swap:real": "tsx src/cli.ts swap:real"
+  },
+  "keywords": [
+    "solana",
+    "agentic-wallet",
+    "ai-agents",
+    "devnet"
+  ],
+  "author": "greaze",
+  "license": "MIT",
+  "dependencies": {
+    "@solana/spl-token": "^0.4.13",
+    "@solana/web3.js": "^1.98.4",
+    "commander": "^12.1.0",
+    "dotenv": "^16.4.7",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.5",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}
