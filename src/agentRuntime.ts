@@ -82,7 +82,10 @@ export function createDecisionEngine(
     timeoutMs: appConfig.openClawTimeoutMs,
     maxTransferSol: transferSol,
     operatorPrompt,
-    fallback
+    fallback,
+    llmProvider: appConfig.llmProvider,
+    llmModel: appConfig.llmModel,
+    groqApiKey: appConfig.groqApiKey
   });
 }
 

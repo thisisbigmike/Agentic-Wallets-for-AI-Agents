@@ -17,6 +17,9 @@ const EnvSchema = z
     OPENCLAW_BIN: z.string().default("openclaw"),
     OPENCLAW_TIMEOUT_MS: z.coerce.number().positive().default(45000),
     OPENCLAW_THINKING: z.enum(["off", "minimal", "low", "medium", "high", "xhigh"]).default("low"),
+    LLM_PROVIDER: z.string().optional(),
+    LLM_MODEL: z.string().optional(),
+    GROQ_API_KEY: z.string().optional(),
     AGENT_KEYSTORE_PASSPHRASE: z.string().optional(),
     OWNER_COLD_WALLET_ADDRESS: z.string().optional(),
     COMMITMENT: z.enum(["processed", "confirmed", "finalized"]).default("confirmed")
@@ -37,6 +40,9 @@ export const appConfig = {
   openClawBin: env.OPENCLAW_BIN,
   openClawTimeoutMs: env.OPENCLAW_TIMEOUT_MS,
   openClawThinking: env.OPENCLAW_THINKING,
+  llmProvider: env.LLM_PROVIDER,
+  llmModel: env.LLM_MODEL,
+  groqApiKey: env.GROQ_API_KEY,
   keystorePassphrase: env.AGENT_KEYSTORE_PASSPHRASE,
   ownerColdWalletAddress: env.OWNER_COLD_WALLET_ADDRESS,
   commitment: env.COMMITMENT as Commitment

@@ -35,6 +35,9 @@ interface OpenClawDecisionEngineOptions {
   maxTransferSol: number;
   operatorPrompt?: string;
   fallback: DecisionEngine;
+  llmProvider?: string;
+  llmModel?: string;
+  groqApiKey?: string;
 }
 
 function extractJson(text: string): string | null {
@@ -54,7 +57,8 @@ function extractJson(text: string): string | null {
 
 function buildPrompt(context: DecisionContext, maxTransferSol: number, operatorPrompt?: string): string {
   const base = [
-    "You are a policy engine for an autonomous Solana wallet agent.",
+    "You are an autonomous DeFi wallet manager monitoring a Solana wallet.",
+    "Execute trades or transfers based on the operator's preference and the current network conditions.",
     "Return exactly one JSON object and no other text.",
     "Allowed outputs:",
     '{"type":"noop","reason":"..."}',
@@ -91,12 +95,26 @@ export class OpenClawDecisionEngine implements DecisionEngine {
     const prompt = buildPrompt(context, this.options.maxTransferSol, this.options.operatorPrompt);
 
     try {
+      const args = ["agent", "--agent", "default", "--message", prompt, "--thinking", this.options.thinking];
+
+      const env = { ...process.env };
+      if (this.options.llmProvider) {
+        env.LLM_PROVIDER = this.options.llmProvider;
+      }
+      if (this.options.llmModel) {
+        env.LLM_MODEL = this.options.llmModel;
+      }
+      if (this.options.groqApiKey) {
+        env.GROQ_API_KEY = this.options.groqApiKey;
+      }
+
       const { stdout } = await execFileAsync(
         this.options.command,
-        ["agent", "--agent", "default", "--message", prompt, "--thinking", this.options.thinking],
+        args,
         {
           timeout: this.options.timeoutMs,
-          maxBuffer: 1024 * 1024
+          maxBuffer: 1024 * 1024,
+          env
         }
       );
 
